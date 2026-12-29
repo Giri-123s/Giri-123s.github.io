@@ -28,6 +28,7 @@ article a{margin-right:1.2rem}
 </head>
 <body>
 <main>
+<img src="photo.jpg" alt="Shivam Kumar Giri" width="128" height="128" style="display:block;border-radius:50%;object-fit:cover;margin-bottom:1rem" onerror="this.remove()">
 <strong>Shivam Kumar Giri</strong>
 <h1>I build web apps and AI features that work with your data.</h1>
 <p>Freelance full-stack developer in Bengaluru. 2025 Electronics and Communication Engineering graduate, working with React, Next.js, Node.js and Python.</p>
@@ -44,6 +45,19 @@ article a{margin-right:1.2rem}
 <article><h3>Eventful Artistly</h3><p>A web app built with Next.js, TypeScript and PostgreSQL.</p><a href="https://eventful-artistly-giri-123s-giri-123s-projects.vercel.app">Open live site</a><a href="https://github.com/Giri-123s/Artist">View code</a></article>
 <article><h3>Crypto Dashboard</h3><p>Real-time market data in React over WebSocket.</p><a href="https://crypto-dashboard-qc7oldrg7-giri-123s-projects.vercel.app">Open live site</a><a href="https://github.com/Giri-123s/Crypto-Dashboard">View code</a></article>
 <article><h3>Student Portal</h3><p>A React interface styled with Tailwind and animated with Framer Motion.</p><a href="https://ass-xi-taupe.vercel.app">Open live site</a><a href="https://github.com/Giri-123s/Student_portal">View code</a></article>
+
+<section id="gh" hidden><h2>Latest on GitHub</h2><ul id="repos"></ul></section>
+<script>
+fetch("https://api.github.com/users/Giri-123s/repos?sort=pushed&per_page=6").then(r=>r.ok?r.json():[]).then(list=>{
+  for(const repo of list){
+    const li=document.createElement("li"),a=document.createElement("a");
+    a.href=repo.html_url;a.textContent=repo.name;li.append(a);
+    if(repo.description)li.append(": "+repo.description);
+    document.getElementById("repos").append(li);
+  }
+  document.getElementById("gh").hidden=!list.length;
+}).catch(()=>{});
+</script>
 
 <h2>Tools</h2>
 <p>JavaScript, TypeScript, Python, C++, React, Next.js, Node.js, Express, PostgreSQL, Elasticsearch, Docker, Git, Tailwind CSS.</p>
